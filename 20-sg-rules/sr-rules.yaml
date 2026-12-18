@@ -1,3 +1,9 @@
+bastion:
+- name: bastion_internet
+  port: 22
+  src: internet
+  dest: bastion
+
 mongodb:
 - name: mongodb_catalogue #MongoDB accepting connections from Catalogue
   port: 27017
@@ -8,6 +14,24 @@ mongodb:
   src: user
   dest: mongodb
 - name: mongodb_bastion 
+  port: 22
+  src: bastion
+  dest: mongodb
+
+redis:
+- name: redis_bastion 
+  port: 22
+  src: bastion
+  dest: mongodb
+- name: redis_catalogue 
+  port: 22
+  src: bastion
+  dest: mongodb
+- name: redis_user 
+  port: 22
+  src: bastion
+  dest: mongodb
+- name: redis_cart 
   port: 22
   src: bastion
   dest: mongodb

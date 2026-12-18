@@ -47,3 +47,21 @@ resource "aws_security_group_rule" "mongodb_user" {
   source_security_group_id = local.user_sg_id    #sg of source - here user
   security_group_id = local.mongodb_sg_id
 }
+
+resource "aws_security_group_rule" "redis_bastion" {
+  type              = "ingress"
+  from_port         = 27017
+  to_port           = 27017
+  protocol          = "tcp"
+  source_security_group_id = local.bastion_sg_id    #sg of source - here bastion
+  security_group_id = local.redis_sg_id
+}
+
+resource "aws_security_group_rule" "redis_user" {
+  type              = "ingress"
+  from_port         = 27017
+  to_port           = 27017
+  protocol          = "tcp"
+  source_security_group_id = local.user_sg_id    #sg of source - here bastion
+  security_group_id = local.redis_sg_id
+}
